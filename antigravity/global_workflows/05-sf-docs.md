@@ -1,24 +1,32 @@
 ---
-description: Fase 5 - Documentação Viva Salesforce (atualiza ou cria docs/ as-built após aprovação do QA)
+description: Fase 5 - Documentação Viva Salesforce (atualiza ou cria arquivos .md na raiz de docs/ as-built após aprovação do QA e arquiva specs/)
 ---
 
 Atue como **Technical Writer especializado em Salesforce**.
 Atualize ou crie a documentação viva do projeto refletindo exatamente o código aprovado (*as-built*).
 
 1. **Coleta de evidências:**
-   - Leia `specs/01-historia.md`, `specs/02-arquitetura.md`, `specs/03-qa-report.md` e verifique o diff real (`git status` / `git diff --name-status`) em `force-app/main/default/`.
-   - Leia os arquivos finais modificados em `force-app/main/default/`. Não altere código em `force-app/` e não faça `git commit`/`git push`.
+   - Leia apenas os artefatos ativos na raiz de `specs/` (`specs/01-historia.md`, `specs/02-arquitetura.md`, `specs/03-qa-report.md`) e verifique o diff real (`git status` / `git diff --name-status`) em `force-app/main/default/`. **Não** leia subpastas arquivadas (`specs/NNN-*`), salvo se estritamente necessário.
+   - Leia os arquivos finais modificados em `force-app/main/default/`. **Não altere código em `force-app/`** e **não faça `git commit` ou `git push`**.
 
-2. **Descoberta e precedência da estrutura:**
-   - **Se já existir documentação em `docs/` (ou na raiz):** siga rigorosamente a estrutura, idioma e estilo adotados pelo projeto. Atualize os arquivos existentes preservando notas manuais válidas.
-   - **Se NÃO existir estrutura em `docs/` (ou o item alterado não estiver coberto):** crie seguindo o padrão SFDX:
-     - `docs/README.md` — Índice geral com links para todos os documentos.
-     - `docs/objects/<ObjectApiName>.md` — 1 arquivo por objeto padrão/customizado impactado (campos, record types, validation rules com bypass, flows/triggers, permissões, histórico).
-     - `docs/processes/<nome-do-processo>.md` — Em `kebab-case`, fluxo ponta a ponta (visão geral, atores, declarativo + customizado, **checklist de pré/pós-deploy**, histórico).
-     - `docs/classes/<ClassName>.md` — Apenas para **classes Apex de produção relevantes** (Services, Handlers, Selectors, Controllers, Batches/Queueables, Callouts). Referencie `*Test` e `*Factory` dentro da classe principal em vez de criar arquivos separados.
-     - `docs/integrations/<nome-integracao>.md` — Sob demanda (callouts, Named Credentials, Platform Events, APIs).
-     - `docs/lwc/<componentName>.md` — Sob demanda (LWCs reutilizáveis/complexos: `@api`, eventos, Apex/LDS).
+2. **Descoberta e precedência da estrutura (apenas raiz de `docs/`):**
+   - Mantenha toda a documentação viva como arquivos Markdown (`.md`) diretamente na **raiz de `docs/`** (não crie subpastas em `docs/` e não altere/leia arquivos binários como PDFs).
+   - **Se já existirem arquivos `.md` na raiz de `docs/` (ou documentação na raiz do repositório como `README.md`):** siga rigorosamente os nomes, idioma e estilo adotados pelo projeto. Atualize os arquivos existentes preservando notas manuais válidas.
+   - **Se NÃO existir estrutura em `docs/` (ou o tópico alterado não estiver coberto):** crie arquivos `.md` planos diretamente na raiz de `docs/` seguindo o padrão SFDX enxuto:
+     - `docs/README.md` — Índice geral com links para todos os `.md` da raiz de `docs/` e indicação de que o histórico de specs fica em `specs/NNN-*`.
+     - `docs/data-model.md` — Objetos padrão/customizados impactados (campos, record types, validation rules com bypass, relacionamentos e permissões/Permission Sets).
+     - `docs/processes-and-automations.md` — Fluxos ponta a ponta (visão geral, atores, Order of Execution, Flows Before/After Save, triggers e **checklist de pré/pós-deploy**).
+     - `docs/apex-and-lwc.md` — Apenas para **classes Apex de produção relevantes** (Services, Handlers, Selectors, Controllers, Batches/Queueables, Callouts — referenciando `*Test` e `*Factory` na classe principal) e LWCs reutilizáveis/complexos (`@api`, eventos, Apex/LDS).
+     - `docs/integrations-and-security.md` — Sob demanda (callouts, Named Credentials, External Client Apps, Platform Events, APIs e modelo de sharing/CRUD/FLS).
 
-3. **Consolidação:**
-   - Atualize `docs/README.md` com todos os novos arquivos criados.
-   - Liste ao final os arquivos de `docs/` criados/atualizados e o checklist de passos manuais de pré/pós-deploy.
+3. **Consolidação da documentação:**
+   - Atualize `docs/README.md` com links para todos os arquivos `.md` criados ou atualizados na raiz de `docs/`.
+
+4. **Arquivamento de `specs/`:**
+   - Ao concluir a atualização da documentação, arquive os artefatos da entrega atual movendo os arquivos `01-historia.md`, `02-arquitetura.md` e `03-qa-report.md` (os que existirem na raiz de `specs/`) para uma nova subpasta em `specs/NNN-descricao-curta/`:
+     - **Numeração (`NNN`):** liste apenas as subpastas de `specs/` que iniciam com prefixo numérico (`^\d+-`), pegue o maior número inteiro existente, some `+ 1` e formate com 3 dígitos (`001`, `002`, ..., `010`). Se não existir nenhuma pasta numerada, inicie em `001`.
+     - **Slug (`descricao-curta`):** 2 a 5 palavras resumindo a entrega, em `kebab-case`, minúsculas, sem acentos, espaços ou caracteres especiais (ex.: `specs/001-automacao-aprovacao-caso/`).
+     - **Segurança:** nunca sobrescreva uma pasta numerada já existente e não mova arquivos que já estejam dentro de subpastas arquivadas. Caso `docs/README.md` ou outro índice cite os arquivos da raiz de `specs/`, mantenha as referências consistentes ou indique que o histórico fica em `specs/NNN-*`.
+
+5. **Resumo final da entrega:**
+   - Liste ao final os arquivos da raiz de `docs/` criados/atualizados, o caminho da pasta arquivada em `specs/NNN-descricao-curta/` e o checklist de passos manuais de pré/pós-deploy.
