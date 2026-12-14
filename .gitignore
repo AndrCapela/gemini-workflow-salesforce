@@ -9,5 +9,6 @@
 !antigravity/skills/**
 !antigravity/global_workflows/
 !antigravity/global_workflows/**
+!config/
 !config/skills/
 !config/skills/**
